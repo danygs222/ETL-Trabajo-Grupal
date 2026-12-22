@@ -1,0 +1,77 @@
+resources:
+  jobs:
+    ETL_T2_madrid_terrazas:
+      name: ETL_T2_madrid_terrazas
+      tasks:
+        - task_key: bronze_locales_vut
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/01a_bronze_locales_vut
+            source: WORKSPACE
+        - task_key: bronze_terrazas
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/01b_bronze_terrazas
+            source: WORKSPACE
+        - task_key: silver_locales_vut
+          depends_on:
+            - task_key: bronze_locales_vut
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/03a_silver_locales_vut
+            source: WORKSPACE
+        - task_key: gold_dim_local
+          depends_on:
+            - task_key: silver_locales_vut
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/06_gold_dim_local
+            source: WORKSPACE
+        - task_key: gold_dimensiones
+          depends_on:
+            - task_key: silver_locales_vut
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/06a_gold_dimensiones_comunes
+            source: WORKSPACE
+        - task_key: gold_vut
+          depends_on:
+            - task_key: silver_locales_vut
+            - task_key: gold_dimensiones
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/07b_gold_vut
+            source: WORKSPACE
+        - task_key: silver_terrazas
+          depends_on:
+            - task_key: bronze_terrazas
+            - task_key: silver_locales_vut
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/03b_silver_terrazas
+            source: WORKSPACE
+        - task_key: gold_terrazas
+          depends_on:
+            - task_key: silver_terrazas
+            - task_key: gold_dim_local
+            - task_key: gold_dimensiones
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/07_gold_terrazas
+            source: WORKSPACE
+        - task_key: calidad_gold
+          depends_on:
+            - task_key: gold_vut
+            - task_key: gold_terrazas
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/08_calidad_gold
+            source: WORKSPACE
+        - task_key: vistas_materializadas
+          depends_on:
+            - task_key: calidad_gold
+          notebook_task:
+            notebook_path: /Workspace/Users/dany.gomez@cunef.edu/ETL-Trabajo-Grupal/10_vistas_materializadas
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: catalogo
+          default: workspace
+        - name: esquema
+          default: etl_trabajo_grupo
+        - name: mes_censo
+          default: 2026-12
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/dany.gomez@cunef.edu
