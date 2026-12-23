@@ -6,3 +6,5 @@ FROM dim_local
 WHERE es_actual AND sk_local <> -1
 GROUP BY distrito
 ORDER BY pct_cerrados DESC;
+-- Resultado, % de locales cerrados o de baja:
+-- Puente de Vallecas 38,6 % · Villaverde 37,2 % · Carabanchel 36,0 % · Latina 35,1 % ... Salamanca 19,1 % · Retiro 18,6 % · Centro 18,3 %

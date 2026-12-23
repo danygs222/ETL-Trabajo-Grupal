@@ -9,3 +9,5 @@ WHERE f.sk_fecha = 20261101 AND f.sk_local <> -1
   AND NOT (l_censo.situacion <=> l_hoy.situacion AND l_censo.rotulo <=> l_hoy.rotulo)
 GROUP BY l_censo.situacion, l_hoy.situacion
 ORDER BY terrazas DESC;
+-- Resultado, terrazas de noviembre cuyo local cambió en diciembre (situación en noviembre → actual):
+-- Abierto → Abierto (otro rótulo): 27 terrazas, 717 sillas · Abierto → Cerrado: 2 terrazas, 36 sillas · Cerrado → Cerrado (otro rótulo): 1 terraza, 40 sillas

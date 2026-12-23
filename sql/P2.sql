@@ -13,3 +13,5 @@ JOIN vut ON d.sk_distrito = vut.sk_distrito
 JOIN ter ON d.sk_distrito = ter.sk_distrito
 WHERE d.sk_distrito <> -1
 ORDER BY puesto_viviendas;
+-- Resultado: viviendas turísticas (puesto) / sillas de terraza (puesto)
+-- Centro 223 (1.º) / 20.292 (1.º) · Tetuán 181 (2.º) / 9.796 (11.º) · Ciudad Lineal 136 (3.º) / 6.794 (15.º) · Arganzuela 121 (4.º) / 13.005 (5.º) · Chamartín 110 (5.º) / 18.052 (2.º)

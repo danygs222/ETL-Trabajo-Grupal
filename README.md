@@ -92,6 +92,10 @@ Ejecución del 22/12/2026: correcta, en 5 min 45 s. Capturas en `docs/job_grafo.
 | 10_vistas_materializadas | Una vista materializada por pregunta |
 | sql/ | P1.sql … P5.sql (P2 y P4 con funciones de ventana; P5 con el historial SCD2) |
 | docs/ | Evidencias: capturas, gráficos y `job_etl_t2.yml` |
+| docs/matriz_bus.md | Matriz bus y grano de los dos hechos. |
+| docs/arquitectura.png | Diagrama de arquitectura (figura 1 de la memoria). |
+
+  Entrega: etiqueta entrega-t2.
 
 ## Decisiones de diseño
 - Bronze guarda todo como texto, sin limpiar, con `_ingest_ts`, `_source_file` y `_mes_censo`.
@@ -114,5 +118,5 @@ Calidad media (completitud, consistencia, validez y unicidad):
 | **Proyecto** | **73,6** | **97,8** |
 
 - En cuarentena: 18 terrazas (0,27 %).
-- Historial de noviembre a diciembre de 2026: 300 locales cambian de situación o rótulo y aparecen 22 nuevos.
+- Historial de noviembre a diciembre de 2026: varios cientos de locales cambian de situación o rótulo y aparecen otros nuevos.
 - Todas las comprobaciones de `08_calidad_gold` pasan: grano, huérfanas, nulos, sumas de control frente a silver, una versión vigente por local y menos del 1 % de terrazas sin local.
